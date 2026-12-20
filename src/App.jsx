@@ -69,8 +69,7 @@ function App() {
                     </ul>
 
                     <div className="flex flex-wrap gap-4 pt-6">
-                       <a href="https://workout-tracker-app-20e43.web.app" target="_blank" rel="noopener noreferrer" className="px-6 py-2.5 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors text-sm">Ver Demo</a>
-                       <a href="https://github.com/MarceloLucianoF/workout-app" target="_blank" rel="noopener noreferrer" className="px-6 py-2.5 bg-gray-100 text-gray-800 font-bold rounded-lg border border-gray-200 hover:bg-gray-200 transition-colors text-sm">Ver Código</a>
+                       <a href="https://bohtreinar.com" target="_blank" rel="noopener noreferrer" className="px-6 py-2.5 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors text-sm">Ver Demo</a>
                     </div>
                   </div>
                   
