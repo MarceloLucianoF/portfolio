@@ -1,6 +1,16 @@
 import { ImageResponse } from "@vercel/og";
+import { profile } from "../src/data/profile.js";
 
-export default async function handler(request) {
+export const config = { runtime: "edge" };
+
+// Imagem de compartilhamento (1200 × 630). Cor chapada, sem gradiente:
+// o cargo em tamanho grande, o nome e as quatro tecnologias principais.
+// Fontes Chivo (licença OFL) embutidas, as mesmas da página.
+const black = fetch(new URL("./_fonts/Chivo-900.ttf", import.meta.url)).then((r) => r.arrayBuffer());
+const bold = fetch(new URL("./_fonts/Chivo-700.ttf", import.meta.url)).then((r) => r.arrayBuffer());
+
+export default async function handler() {
+  const [b900, b700] = await Promise.all([black, bold]);
   return new ImageResponse(
     (
       <div
@@ -9,60 +19,45 @@ export default async function handler(request) {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: "70px",
-          background:
-            "radial-gradient(1200px 630px at 35% 45%, #1d4ed8 0%, #0b1220 55%, #070a12 100%)",
-          color: "white",
-          fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+          justifyContent: "space-between",
+          padding: "64px 72px",
+          background: "#0b0e14",
+          color: "#eef1f6",
+          fontFamily: "Chivo",
         }}
       >
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 10,
-            padding: "12px 18px",
-            borderRadius: 999,
-            border: "1px solid rgba(56,189,248,0.35)",
-            backgroundColor: "rgba(56,189,248,0.10)",
-            width: "fit-content",
-            marginBottom: 28,
-            letterSpacing: 3,
-            fontSize: 18,
-            fontWeight: 800,
-            color: "#38bdf8",
-          }}
-        >
-          DESENVOLVEDOR FRONTEND
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 30, fontWeight: 700 }}>
+          <div style={{ display: "flex" }}>
+            Marcelo<span style={{ color: "#7aa2ff" }}>.dev</span>
+          </div>
+          <div style={{ display: "flex", color: "#a3adbd", fontSize: 26 }}>{profile.location}</div>
         </div>
 
-        <div style={{ fontSize: 76, fontWeight: 900, lineHeight: 1.05 }}>
-          Marcelo Luciano <span style={{ color: "#38bdf8" }}>Filho</span>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 138, fontWeight: 900, lineHeight: 0.88, letterSpacing: -7, textTransform: "uppercase" }}>
+            Analista
+          </div>
+          <div style={{ fontSize: 138, fontWeight: 900, lineHeight: 0.88, letterSpacing: -7, textTransform: "uppercase" }}>
+            de Sistemas
+          </div>
         </div>
 
-        <div
-          style={{
-            marginTop: 22,
-            fontSize: 30,
-            fontWeight: 600,
-            color: "rgba(226,232,240,0.85)",
-          }}
-        >
-          React • JavaScript • Tailwind CSS • Deploy
-        </div>
-
-        <div
-          style={{
-            marginTop: 28,
-            fontSize: 22,
-            color: "rgba(148,163,184,0.95)",
-          }}
-        >
-          Componentização de UI | Gerenciamento de Estado | Visão Full-Cycle
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ fontSize: 38, fontWeight: 700 }}>{profile.name}</div>
+            <div style={{ fontSize: 28, color: "#a3adbd", marginTop: 8 }}>{profile.stack.join(" · ")}</div>
+          </div>
+          <div style={{ display: "flex", width: 120, height: 18, background: "#1248c8" }} />
         </div>
       </div>
     ),
-    { width: 1200, height: 630 }
+    {
+      width: 1200,
+      height: 630,
+      fonts: [
+        { name: "Chivo", data: b900, weight: 900, style: "normal" },
+        { name: "Chivo", data: b700, weight: 700, style: "normal" },
+      ],
+    }
   );
 }

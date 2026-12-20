@@ -1,82 +1,87 @@
-import React from 'react';
+import { useEffect, useRef } from "react";
+import { ArrowUpRight, Github } from "lucide-react";
+import { profile } from "../data/profile";
 
-const projectsData = [
-  {
-    id: 1,
-    title: 'GymUp',
-    subtitle: 'Plataforma de Gestão e Execução de Treinos',
-    description: 'Aplicação web interativa para o ecossistema fitness. Substitui planilhas por uma experiência gamificada, conectando Personal Trainers e Alunos. Desenvolvi um "Smart Dashboard" e um gerenciador de estado complexo para acompanhamento de treinos e cronômetros em tempo real.',
-    techStack: ['React.js', 'Tailwind CSS', 'Firebase', 'Drag and Drop API'],
-    highlights: [
-      'Gerenciamento assíncrono de cronômetros e persistência de dados.',
-      'UX Mobile-First com detecção de dispositivo (Modo Foco vs Modo Lista).',
-      'Hidratação e normalização de dados com rotinas de segurança (Safe Mode).'
-    ],
-    linkGithub: '#', // Insira seu link aqui
-    linkLive: '#',   // Insira seu link aqui
-  },
-  {
-    id: 2,
-    title: 'Especialista Docs Focalle',
-    subtitle: 'Automação e IA em Gestão de Conhecimento',
-    description: 'Desenvolvimento e implementação de um Expert em IA voltado para a criação estruturada de manuais técnicos de suporte N2. Ferramenta essencial para a padronização e redução de SLA na empresa.',
-    techStack: ['Engenharia de Prompts', 'Python', 'Claude AI', 'Linux'],
-    highlights: [
-      'Redação autônoma de mais de 16 manuais técnicos padronizados.',
-      'Compilação e documentação de 200+ comandos Linux operacionais.',
-      'Criação de fluxos de troubleshooting consolidados para 3 bases de conhecimento.'
-    ],
-    linkGithub: '#',
-    linkLive: '', 
-  }
-];
+const HEIGHTS = ["80svh", "64svh", "88svh"];
+
+function Loop({ video }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Só toca quando está na tela e quando o visitante não pediu menos movimento.
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !reduce.matches) v.play().catch(() => {});
+      else v.pause();
+    });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <figure className="media">
+      <video ref={ref} src={video.src} poster={video.poster} muted loop playsInline preload="none" aria-label={video.alt} />
+    </figure>
+  );
+}
+
+function Project({ p, index }) {
+  const paper = p.id === "portfolio";
+  const live = p.status === "Em produção";
+  return (
+    <article className="project" aria-labelledby={`p-${p.id}`}>
+      <div className={`project-visual${paper ? " paper" : ""}`} style={{ "--h": HEIGHTS[index % 3] }} data-reveal>
+        <img className="shot" src={p.images.main.src} alt={p.images.main.alt} width={p.images.main.w} height={p.images.main.h} loading="lazy" />
+        {p.images.side.slice(0, 1).map((s) => (
+          <img key={s.src} className="shot second" src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" />
+        ))}
+      </div>
+
+      <div className="project-info" data-reveal>
+        {p.images.video && <Loop video={p.images.video} />}
+        {p.images.wide && (
+          <figure className="media">
+            <img src={p.images.wide.src} alt={p.images.wide.alt} width={p.images.wide.w} height={p.images.wide.h} loading="lazy" style={{ aspectRatio: `${p.images.wide.w} / ${p.images.wide.h}` }} />
+          </figure>
+        )}
+        <h3 id={`p-${p.id}`}>{p.name}</h3>
+        <p className="kind">{p.kind}</p>
+        <span className={`status${live ? " live" : ""}`}>{p.status}</span>
+        <dl>
+          <div><dt>Problema</dt><dd>{p.problem}</dd></div>
+          <div><dt>Solução</dt><dd>{p.solution}</dd></div>
+          <div><dt>Minha parte</dt><dd>{p.role}</dd></div>
+          <div><dt>Arquitetura</dt><dd>{p.architecture}</dd></div>
+          <div><dt>Desafios</dt><dd>{p.challenges}</dd></div>
+          <div><dt>Aprendizado</dt><dd>{p.learned}</dd></div>
+          <div><dt>Estado</dt><dd>{p.state}</dd></div>
+        </dl>
+        <p className="stack">{p.stack.join(" · ")}</p>
+        <div className="actions">
+          {p.url && p.id !== "portfolio" && (
+            <a className="btn" href={p.url} target="_blank" rel="noopener noreferrer">
+              Abrir {p.name} <ArrowUpRight size={20} aria-hidden="true" />
+            </a>
+          )}
+          {p.repo && (
+            <a className="btn" href={p.repo} target="_blank" rel="noopener noreferrer">
+              <Github size={20} aria-hidden="true" /> Ver o código
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function Projects() {
   return (
-    <section id="projetos" className="py-20">
-      <h2 className="text-3xl font-bold text-gray-800 mb-10 text-center">Projetos & Inovação</h2>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {projectsData.map((project) => (
-          <div key={project.id} className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-xl transition-shadow duration-300">
-            <div className="p-8">
-              <h3 className="text-2xl font-bold text-blue-600 mb-1">{project.title}</h3>
-              <p className="text-sm text-gray-500 font-medium mb-4">{project.subtitle}</p>
-              <p className="text-gray-700 mb-6 leading-relaxed">{project.description}</p>
-              
-              <div className="mb-6">
-                <h4 className="text-sm font-semibold text-gray-800 mb-2">Principais Entregas:</h4>
-                <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
-                  {project.highlights.map((item, index) => (
-                    <li key={index}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-wrap gap-2 mb-6">
-                {project.techStack.map((tech, index) => (
-                  <span key={index} className="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex space-x-4 mt-auto">
-                {project.linkGithub && (
-                  <a href={project.linkGithub} className="text-sm font-medium text-gray-800 hover:text-blue-600 transition-colors">
-                    GitHub →
-                  </a>
-                )}
-                {project.linkLive && (
-                  <a href={project.linkLive} className="text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors">
-                    Acessar Projeto →
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
+    <section id="projetos" className="section wrap" aria-labelledby="projetos-t">
+      <div className="projects-intro" data-reveal>
+        <h2 id="projetos-t" className="h-sec">Projetos</h2>
+        <p>Três projetos meus, fora do trabalho na Focalle. Dois estão no ar e podem ser abertos agora; o código do portfólio é aberto.</p>
       </div>
+      {profile.projects.map((p, i) => <Project key={p.id} p={p} index={i} />)}
     </section>
   );
 }

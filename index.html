@@ -1,29 +1,71 @@
 <!doctype html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <title>Marcelo Luciano Filho | Desenvolvedor Frontend (React)</title>
-    <meta name="description" content="Desenvolvedor Frontend focado no ecossistema React e construção de interfaces responsivas, com o grande diferencial técnico de uma base sólida em Infraestrutura, Deploy e Automação." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f7f9" />
+    <script>
+      // Antes da primeira pintura: tema salvo ou o do sistema, sem flash.
+      (function () {
+        var d = document.documentElement, t = null;
+        try { t = localStorage.getItem('tema'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (t === 'dark') d.classList.add('dark');
+        d.style.colorScheme = t;
+        d.classList.add('js');
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m && t === 'dark') m.setAttribute('content', '#0b0e14');
+      })();
+    </script>
+
+    <title>Marcelo Luciano Filho | Analista de Sistemas · ERP Odoo, Python, SQL e React</title>
+    <meta name="description" content="Analista de Sistemas na Focalle Engenharia Viária. Requisitos, processos e dados no ERP Odoo, com Python, SQL e React, e base em infraestrutura Linux, Docker e PostgreSQL." />
     <meta name="author" content="Marcelo Luciano Filho" />
     <link rel="canonical" href="https://portfolio-marcelo-filho.vercel.app/" />
-
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Marcelo Luciano Filho | Desenvolvedor Frontend" />
-    <meta property="og:description" content="Desenvolvedor Frontend (React) com visão Full-Cycle. Criação de interfaces modernas aliada ao conhecimento profundo em servidores e deploy." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&display=swap" rel="stylesheet" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Marcelo.dev" />
+    <meta property="og:title" content="Marcelo Luciano Filho | Analista de Sistemas" />
+    <meta property="og:description" content="Requisitos, processos e dados no ERP Odoo, com Python, SQL e React. Promovido do suporte técnico à análise de sistemas na Focalle." />
     <meta property="og:url" content="https://portfolio-marcelo-filho.vercel.app/" />
-    <meta property="og:image" content="https://portfolio-marcelo-filho.vercel.app/og-image.png?v=3" />
+    <meta property="og:image" content="https://portfolio-marcelo-filho.vercel.app/og-image.png?v=4" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Marcelo Luciano Filho, Analista de Sistemas: ERP Odoo, Python, SQL e React" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Marcelo Luciano Filho | Desenvolvedor Frontend" />
-    <meta name="twitter:description" content="Desenvolvedor Frontend (React) com visão Full-Cycle. Criação de interfaces modernas aliada ao conhecimento profundo em servidores e deploy." />
-    <meta name="twitter:image" content="https://portfolio-marcelo-filho.vercel.app/og-image.png?v=3" />
+    <meta name="twitter:title" content="Marcelo Luciano Filho | Analista de Sistemas" />
+    <meta name="twitter:description" content="Requisitos, processos e dados no ERP Odoo, com Python, SQL e React. Promovido do suporte técnico à análise de sistemas na Focalle." />
+    <meta name="twitter:image" content="https://portfolio-marcelo-filho.vercel.app/og-image.png?v=4" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Marcelo Luciano Filho",
+        "jobTitle": "Analista de Sistemas",
+        "worksFor": { "@type": "Organization", "name": "Focalle Engenharia Viária" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Florianópolis", "addressRegion": "SC", "addressCountry": "BR" },
+        "url": "https://portfolio-marcelo-filho.vercel.app/",
+        "image": "https://portfolio-marcelo-filho.vercel.app/marcelo.webp",
+        "sameAs": ["https://www.linkedin.com/in/marcelo-luciano-filho", "https://github.com/MarceloLucianoF"],
+        "knowsAbout": ["Análise de sistemas", "Levantamento de requisitos", "ERP Odoo", "Python", "SQL", "PostgreSQL", "React", "Linux", "Docker"],
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Estácio" }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding:24px;font-family:system-ui">Marcelo Luciano Filho, Analista de Sistemas. Currículo em PDF: <a href="/api/cv">/api/cv</a>. Contato: marceloluciano30@gmail.com.</p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

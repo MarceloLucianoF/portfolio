@@ -1,80 +1,39 @@
-import React from "react";
-import { Mail, Linkedin, ArrowRight } from "lucide-react";
-
-const EMAIL = "marceloluciano30@gmail.com";
-const LINKEDIN_URL = "https://linkedin.com/in/marcelo-luciano-filho";
+import { ArrowUpRight } from "lucide-react";
+import { profile } from "../data/profile";
 
 export default function Contact() {
+  const rows = [
+    { text: profile.email, href: `mailto:${profile.email}`, label: "Enviar e-mail", long: true },
+    { text: "LinkedIn", href: profile.links.linkedin, external: true, label: "Abrir o perfil no LinkedIn" },
+    { text: "GitHub", href: profile.links.github, external: true, label: "Abrir o GitHub" },
+    { text: "Currículo em PDF", href: `${profile.links.cv}?download=1`, download: true, label: "Baixar currículo em PDF" },
+    { text: profile.location },
+  ];
   return (
-    <section id="contato" className="py-20 bg-gray-50 border-t border-gray-100">
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-10">
-        
-        {/* Header Corrigido para Frontend */}
-        <div className="text-center mb-14">
-          <h2 className="text-4xl font-extrabold tracking-tighter text-gray-950 mb-4">
-            Vamos <span className="text-blue-600">Conversar</span>?
-          </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Se você busca um Desenvolvedor Frontend (React) em evolução, com base técnica sólida e foco em UI, componentização e integração com dados, estou à disposição.
-          </p>
-        </div>
-
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
-          {/* Email */}
-          <a
-            href={`mailto:${EMAIL}`}
-            className="group bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
-            title="Enviar e-mail"
-          >
-            <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 border border-blue-100 group-hover:scale-110 transition-transform">
-              <Mail className="text-blue-600" size={28} />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-2">E-mail</h3>
-            <p className="text-sm text-gray-600 mb-6">
-              Canal ideal para envio de propostas, descrições de vagas e comunicações formais.
-            </p>
-
-            <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">
-              <span className="text-sm font-semibold text-gray-800">
-                {EMAIL}
-              </span>
-              <ArrowRight className="text-blue-600 group-hover:translate-x-1 transition-transform" size={18} />
-            </div>
-          </a>
-
-          {/* LinkedIn */}
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
-            title="Abrir LinkedIn"
-          >
-            <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 border border-blue-100 group-hover:scale-110 transition-transform">
-              <Linkedin className="text-blue-600" size={28} />
-            </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-2">LinkedIn</h3>
-            <p className="text-sm text-gray-600 mb-6">
-              Para networking, alinhamentos iniciais e visualização do meu histórico profissional.
-            </p>
-
-            <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">
-              <span className="text-sm font-semibold text-gray-800">
-                /marcelo-luciano-filho
-              </span>
-              <ArrowRight className="text-blue-600 group-hover:translate-x-1 transition-transform" size={18} />
-            </div>
-          </a>
-        </div>
-
-        {/* CTA final */}
-        <div className="mt-12 text-center">
-          <p className="text-sm text-gray-500">
-            Preferência de contato: <span className="font-semibold text-gray-700">LinkedIn</span> ou <span className="font-semibold text-gray-700">e-mail</span>.
-          </p>
-        </div>
+    <section id="contato" className="section wrap" aria-labelledby="contato-t">
+      <h2 id="contato-t" className="h-sec" data-reveal><span>Para falar comigo</span></h2>
+      <div className="contact-rows" data-reveal>
+        {rows.map((r) =>
+          r.href ? (
+            <a
+              key={r.text}
+              className={`crow${r.long ? " long" : ""}`}
+              href={r.href}
+              aria-label={`${r.label}: ${r.text}`}
+              {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              {...(r.download ? { download: true } : {})}
+            >
+              <span>{r.text}</span>
+              <ArrowUpRight className="arrow" aria-hidden="true" />
+            </a>
+          ) : (
+            <p key={r.text} className="crow" style={{ marginBlock: 0 }}>{r.text}</p>
+          )
+        )}
+        <a className="crow greet" href={`mailto:${profile.email}?subject=${encodeURIComponent("Contato pelo portfólio")}`}>
+          <span>Vamos conversar</span>
+          <ArrowUpRight className="arrow" aria-hidden="true" />
+        </a>
       </div>
     </section>
   );
